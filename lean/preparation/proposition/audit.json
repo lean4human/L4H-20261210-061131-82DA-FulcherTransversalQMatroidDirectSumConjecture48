@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural dimensions and slot counts allow zero-dimensional spaces and empty families. Coincident subspaces in different slots remain distinct entries of the indexing functions.",
+      "clause": "field-ambient-spaces-and-presentations",
+      "conclusion": "The two input q-matroids enter the proposition through their given presentations. Definition 2.13 determines them by their independent spaces, so separate rank axioms on the inputs are unnecessary.",
+      "definitions": "A basis transports each factor to coordinate functions Fin m → F or Fin n → F. Fin k and Fin ℓ provide enumerations of the two finite index sets.",
+      "dependencies": "Finite-dimensional basis transport gives the coordinate models and transports subspaces and bases. Mathlib supplies the field, finite index and submodule structures.",
+      "hypotheses": "One F carries both Field and Fintype instances, as required by the common finite-field convention on page 3. Each presentation slot is any submodule of its own factor.",
+      "nonvacuity": "The universal domain includes the field of two elements, positive-dimensional factors and presentations with proper subspaces, as well as the zero cases.",
+      "quantifiers": "The target universally binds the field, both dimensions, both index counts, both presentation functions, and every submodule U of the sum.",
+      "scope_and_credit": "The finite-field convention is Fulcher’s on page 3 and the two given presentations are those of Notation 4.3. All presentations in Conjecture 4.8 are in scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis of the zero subspace has the empty injection into any slot set. A positive-dimensional subspace has nonempty bases, which require at least one slot.",
+      "clause": "partial-q-transversals",
+      "conclusion": "The condition identifies precisely the independent spaces of the q-matroid presented by the family, by Definitions 2.12 and 2.13. The avoidance inequality is b ∉ X (f b).",
+      "definitions": "The two Lean premises impose linear independence and span equal to T. The injective function from the subtype of the finite basis set assigns distinct indices and enforces membership outside the assigned slot.",
+      "dependencies": "Definition 2.10 encodes assignments as matched positions in an ordering, equivalent to an injection to the finite index set. Definitions 2.12 and 2.13 supply the basis test and its q-matroid interpretation.",
+      "hypotheses": "T and the slots are submodules of the same ambient space. Distinct indices may label equal submodules, and each basis is finite in the finite-dimensional ambient space.",
+      "nonvacuity": "Each T admits a linear basis that supplies the two premises. An avoidance condition for the full basis therefore imposes a genuine constraint on assignments.",
+      "quantifiers": "For each T, every finite independent set of vectors spanning T has its own existential slot assignment f. The avoidance test applies to every vector in that basis.",
+      "scope_and_credit": "The every-basis formulation is Fulcher’s restatement of Saaltink’s partial q-transversal definition. It applies to arbitrary indexed subspace families occurring in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace provides dimension zero for every U. At U equal to zero it is the sole dimension, and for an empty presentation all attainable dimensions are zero.",
+      "clause": "presentation-rank",
+      "conclusion": "The output is the largest dimension of an independent subspace of U in the presented q-matroid. Notation 2.1 and Definition 2.13 identify this dimension with its rank.",
+      "definitions": "finrank F T is the dimension of T, and sSup on the bounded nonempty set of attainable natural dimensions equals its maximum.",
+      "dependencies": "This clause uses the audited partial q-transversal predicate, the dimension bound for a subspace of U, and the maximum interpretation of the natural supremum.",
+      "hypotheses": "The witness T satisfies T ≤ U and the full partial q-transversal predicate. Finite-dimensionality bounds every witness dimension by finrank F U.",
+      "nonvacuity": "The zero witness makes the set nonempty. With a one-dimensional U and a slot equal to the zero subspace, the line itself gives an attainable positive dimension.",
+      "quantifiers": "At every U the set in sSup ranges over all T contained in U that satisfy the every-basis avoidance condition.",
+      "scope_and_credit": "The rank formula expresses the rank of Fulcher’s Definition 2.13 via its independent spaces. The frozen definition gives an explicit Lean representation of this rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A family with zero slots contributes an empty block. If a factor is zero-dimensional, the coordinate projection and its inverse-image construction still apply.",
+      "clause": "concatenation-and-projections",
+      "conclusion": "The resulting indexed family is the exact proposed presentation in Notation 4.3 and Conjecture 4.8, including multiplicities from the factor families.",
+      "definitions": "The coordinate splitting realizes the external direct sum. Comap along the first projection gives A_i ⊕ E_2, and comap along the second gives E_1 ⊕ B_j.",
+      "dependencies": "The coordinate equivalence and its projections implement Notation 2.5. Submodule.comap and Fin.append implement the two blocks of Notation 4.3.",
+      "hypotheses": "The slots belong to the stated summands over the same field. The coordinate equivalence uses their dimensions and requires no restriction on the input subspaces.",
+      "nonvacuity": "Both blocks can have slots, with one summand constrained and the other summand unrestricted in each lifted entry.",
+      "quantifiers": "Every input index contributes exactly one slot on the combined space. Fin.append runs through the first family and then through the second family.",
+      "scope_and_credit": "Fulcher’s Notation 4.3 specifies this concatenation. His Theorem 4.7 proves the coordinate case of the proposed presentation, and Conjecture 4.8 asks for arbitrary transversal q-matroids.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "W equal to zero and W equal to U are both admitted. U may be zero or may mix the two summands, and both zero-slot and zero-dimensional cases remain within the quantifiers.",
+      "clause": "direct-sum-rank-equality",
+      "conclusion": "The rank from the proposed indexed presentation equals the direct sum rank on every subspace. The equality of those rank functions states the complete positive conjecture.",
+      "definitions": "Submodule.map gives each projection image. The summand finrank F U − finrank F W is the codimension of W in U because W ≤ U. The sInf of the natural costs is their minimum.",
+      "dependencies": "Fulcher’s Definition 2.7 supplies the common-W minimum. The audited presentation rank and the canonical projection maps provide the remaining terms of the equality.",
+      "hypotheses": "The field and arbitrary indexed presentations are exactly the input assumptions. The nesting condition W ≤ U is the domain of minimization in Definition 2.7.",
+      "nonvacuity": "The candidate set always contains the cost at W equal to U. Subspaces such as a diagonal line in the sum of two lines are genuine test inputs.",
+      "quantifiers": "The equality holds for every U in the combined space. The infimum uses one W contained in U, shared by both projected rank terms.",
+      "scope_and_credit": "Fulcher posed the full equality in presentation form in Conjecture 4.8, with the coordinate case proved as Theorem 4.7. TrureTuring’s fixed declaration establishes the general rank equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e66e078f05937c506ea4aa36768363730ba170dadedc734d671a145ca5a12a4",
+  "repository": "lean4human/L4H-20261210-061131-82DA-FulcherTransversalQMatroidDirectSumConjecture48",
+  "reviewer_operation": "site-review-WAa1ve5hdJiguMBLMX1mSD0QGhFWNhkj-FR8nvXYvdM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the full arbitrary finite-field domain and its two indexed families, the every-basis avoidance definition and its rank, the two lifted blocks, and the complete rank equality on arbitrary U with one shared W. This gives the positive conjecture on page 11 using Definitions 2.7 and 2.10–2.13 and Notation 4.3, including mixed subspaces and the zero cases.",
+  "source_digest": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853",
+  "target_id": "proposition"
+}

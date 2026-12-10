@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F=\\mathbb{F}_q$ be any finite field and let $E_1,E_2$ be finite-dimensional vector spaces over $F$. Let $\\mathcal{X}_1=(A_1,\\ldots,A_k)$ and $\\mathcal{X}_2=(B_1,\\ldots,B_\\ell)$ be arbitrary finite indexed families of subspaces of $E_1$ and $E_2$, respectively. Repeated subspaces retain their separate indices.",
+      "id": "field-ambient-spaces-and-presentations",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [Fintype F] (m n k ℓ : ℕ)\n    (X : Fin k → Submodule F (Fin m → F)) (Y : Fin ℓ → Submodule F (Fin n → F))\n    (U : Submodule F (Fin (m + n) → F)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a family $\\mathcal{X}=(X_i)_{i\\in I}$ on a vector space $E$, a subspace $T\\le E$ is a partial $q$-transversal when, for every linear basis $S$ of $T$, there is an injection $f:S\\to I$ with $b\\notin X_{f(b)}$ for every $b\\in S$. These subspaces are the independent subspaces of the transversal $q$-matroid presented by $\\mathcal{X}$.",
+      "id": "partial-q-transversals",
+      "lean_fragment": "def FulcherDirectSum.IsPartialQTransversal {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (T : Submodule F (Fin m → F)) : Prop :=\n  ∀ s : Finset (Fin m → F), LinearIndependent F (fun b : s => (b : Fin m → F)) →\n    Submodule.span F (s : Set (Fin m → F)) = T →\n      ∃ f : s → Fin k, Function.Injective f ∧ ∀ b : s, (b : Fin m → F) ∉ X (f b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r_{\\mathcal{X}}(U)$ for the largest dimension of a partial $q$-transversal contained in $U$.",
+      "id": "presentation-rank",
+      "lean_fragment": "noncomputable def FulcherDirectSum.qTransversalRank {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (U : Submodule F (Fin m → F)) : ℕ :=\n  sSup {d | ∃ T : Submodule F (Fin m → F),\n    T ≤ U ∧ FulcherDirectSum.IsPartialQTransversal X T ∧ finrank F T = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_1$ and $M_2$ be the transversal $q$-matroids presented by $\\mathcal{X}_1$ and $\\mathcal{X}_2$. Prove that their direct sum $M_1\\oplus M_2$ is presented by the indexed family\n$$\n\\mathcal{X}_1\\oplus\\mathcal{X}_2\n=(A_1\\oplus E_2,\\ldots,A_k\\oplus E_2,E_1\\oplus B_1,\\ldots,E_1\\oplus B_\\ell).\n$$",
+      "id": "concatenation-and-projections",
+      "lean_fragment": "def FulcherDirectSum.splitCoordinates {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) ≃ₗ[F] (Fin m → F) × (Fin n → F) :=\n  (LinearEquiv.piCongrLeft' F (fun _ : Fin (m + n) => F) finSumFinEquiv.symm).trans\n    (LinearEquiv.sumArrowLequivProdArrow (Fin m) (Fin n) F F)\n\ndef FulcherDirectSum.firstProjection {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) →ₗ[F] (Fin m → F) :=\n  (LinearMap.fst F _ _).comp FulcherDirectSum.splitCoordinates.toLinearMap\n\ndef FulcherDirectSum.secondProjection {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) →ₗ[F] (Fin n → F) :=\n  (LinearMap.snd F _ _).comp FulcherDirectSum.splitCoordinates.toLinearMap\n\n/-- Pull back each indexed member along its coordinate projection and concatenate. -/\ndef FulcherDirectSum.concatenatedPresentation {F : Type} [Field F] {m n k ℓ : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (Y : Fin ℓ → Submodule F (Fin n → F)) :\n    Fin (k + ℓ) → Submodule F (Fin (m + n) → F) :=\n  Fin.append (fun i => (X i).comap FulcherDirectSum.firstProjection)\n    (fun j => (Y j).comap FulcherDirectSum.secondProjection)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every subspace $U\\le E_1\\oplus E_2$, prove\n$$\nr_{\\mathcal{X}_1\\oplus\\mathcal{X}_2}(U)\n=\\min_{W\\le U}\\bigl(r_{\\mathcal{X}_1}(\\pi_1 W)+r_{\\mathcal{X}_2}(\\pi_2 W)+\\dim_F U-\\dim_F W\\bigr),\n$$\nwhere $\\pi_1,\\pi_2$ are the projections onto the two summands and $\\pi_i W$ denotes the image of $W$ under $\\pi_i$.",
+      "id": "direct-sum-rank-equality",
+      "lean_fragment": "    (U : Submodule F (Fin (m + n) → F)),\n    qTransversalRank (concatenatedPresentation X Y) U =\n      sInf {d | ∃ W ≤ U, d = qTransversalRank X (W.map firstProjection) +\n        qTransversalRank Y (W.map secondProjection) + (finrank F U - finrank F W)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3dd1a44450ec5cf84acaa67d21d36942873b82c4",
+  "reading": {
+    "en": {
+      "contribution": "The target compares the rank defined by the concatenated presentation with the common-subspace minimum in the q-matroid direct sum definition.",
+      "credit": "Andrew Fulcher posed Conjecture 4.8 in arXiv:2603.13550v1 and proved the coordinate case in Theorem 4.7. TrureTuring established the full equality in the fixed Lean declaration fulcher_conjecture_4_8.",
+      "motivation": "An explicit direct-sum presentation lets one recover the rank on all subspaces, including those that mix the two summands.",
+      "statement": "Let $M_1$ and $M_2$ be the transversal $q$-matroids presented by $\\mathcal{X}_1$ and $\\mathcal{X}_2$. Prove that their direct sum $M_1\\oplus M_2$ is presented by the indexed family\n$$\n\\mathcal{X}_1\\oplus\\mathcal{X}_2\n=(A_1\\oplus E_2,\\ldots,A_k\\oplus E_2,E_1\\oplus B_1,\\ldots,E_1\\oplus B_\\ell).\n$$\n\nEquivalently, for every subspace $U\\le E_1\\oplus E_2$, prove\n$$\nr_{\\mathcal{X}_1\\oplus\\mathcal{X}_2}(U)\n=\\min_{W\\le U}\\bigl(r_{\\mathcal{X}_1}(\\pi_1 W)+r_{\\mathcal{X}_2}(\\pi_2 W)+\\dim_F U-\\dim_F W\\bigr),\n$$\nwhere $\\pi_1,\\pi_2$ are the projections onto the two summands and $\\pi_i W$ denotes the image of $W$ under $\\pi_i$.",
+      "title": "Fulcher’s Conjecture 4.8 on direct sums of transversal q-matroids"
+    },
+    "zh": {
+      "contribution": "冻结目标比较拼接表示的秩与 q-拟阵直和定义中的最小值，其中两项投影秩取自同一个子空间。",
+      "credit": "Andrew Fulcher 在 arXiv:2603.13550v1 提出猜想 4.8，并在定理 4.7 证明坐标情形。TrureTuring 的固定 Lean 声明 fulcher_conjecture_4_8 给出一般情形的秩等式。",
+      "motivation": "显式的直和表示可确定所有子空间的秩，包括同时涉及两个直和分量的子空间。",
+      "statement": "设 $M_1$ 和 $M_2$ 分别为由 $\\mathcal{X}_1$ 和 $\\mathcal{X}_2$ 表示的 $q$-横截拟阵。证明其直和 $M_1\\oplus M_2$ 由下列有指标子空间族表示\n$$\n\\mathcal{X}_1\\oplus\\mathcal{X}_2\n=(A_1\\oplus E_2,\\ldots,A_k\\oplus E_2,E_1\\oplus B_1,\\ldots,E_1\\oplus B_\\ell).\n$$\n\n等价地，证明对每个子空间 $U\\le E_1\\oplus E_2$，都有\n$$\nr_{\\mathcal{X}_1\\oplus\\mathcal{X}_2}(U)\n=\\min_{W\\le U}\\bigl(r_{\\mathcal{X}_1}(\\pi_1 W)+r_{\\mathcal{X}_2}(\\pi_2 W)+\\dim_F U-\\dim_F W\\bigr),\n$$\n其中 $\\pi_1,\\pi_2$ 为到两个直和分量的投影，$\\pi_i W$ 表示 $W$ 在 $\\pi_i$ 下的像。",
+      "title": "Fulcher 关于 q-横截拟阵直和的猜想 4.8"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061131-82DA-FulcherTransversalQMatroidDirectSumConjecture48",
+  "review_scope": {
+    "boundary_cases": "Zero dimensions, empty families and repeated subspaces are allowed. The zero and full subspaces of U are among the minimization witnesses and arbitrary mixed subspaces U are in scope.",
+    "correspondence": {
+      "conclusion": "On every subspace U, the concatenated presentation rank equals the minimum of the two projected ranks and the codimension cost over one common W inside U.",
+      "correspondence": "A choice of bases transports the factors to coordinate spaces. Each lifted presentation member is a projection preimage, and the projection images, partial q-transversal ranks and minimum give exactly the rank functions in the conjecture.",
+      "definitions": "Notation 2.5 defines the ambient sum and projections. Definition 2.7 defines direct-sum rank, Definitions 2.10 and 2.12–2.13 define avoidance and presentations, and Notation 4.3 specifies the concatenated family.",
+      "hypotheses": "The factors are finite-dimensional vector spaces over one finite field. Their presentations are arbitrary finite indexed families of subspaces, with all indices preserved.",
+      "reviewer": "site-review-WAa1ve5hdJiguMBLMX1mSD0QGhFWNhkj-FR8nvXYvdM",
+      "scope": "The audited target is the general conjecture for the given presentations, including subspaces mixing the factors. Theorem 4.7 establishes the coordinate case, with separate credit for the full formal theorem.",
+      "source_statement": "Andrew Fulcher, arXiv:2603.13550v1, page 11, Conjecture 4.8. The direct sum of the given transversal q-matroids is presented by the specified concatenation of their presentations."
+    },
+    "dependencies": "Target.lean imports Mathlib. The source correspondence uses the paper’s rank and presentation definitions and its finite-dimensional conventions. The separately cited TrureTuring declaration is evidence for the solution.",
+    "domains": "The target binds one finite field F, two finite coordinate dimensions, two finite index counts, their subspace families and all ambient subspaces U.",
+    "nonvacuity": "Finite-field instances and arbitrary presentations exist. The zero independent space gives an attainable rank candidate, and W equal to U provides a candidate for the direct-sum minimum.",
+    "preparer": "site-publication-3dd1a44450ec5cf84acaa67d21d36942873b82c4",
+    "reviewer": "site-review-WAa1ve5hdJiguMBLMX1mSD0QGhFWNhkj-FR8nvXYvdM",
+    "source_sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853",
+    "target_digest": "2d9640caa30e3a6f148a926e8582ab417395f77531580bfc3f51ad7551d6c31c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Fulcher"
+    ],
+    "locator": "Andrew Fulcher, A cyclic flat embedding theorem for transversal q-matroids, arXiv:2603.13550v1 (13 March 2026), DOI 10.48550/arXiv.2603.13550. §4, Conjecture 4.8, printed and PDF p. 11. The proposed presentation is defined in Notation 4.3 (p. 9).",
+    "path": "README.md",
+    "prior_credit": "Fulcher proves the coordinate case in Theorem 4.7 (p. 11). The TrureTuring team proves Conjecture 4.8 for arbitrary indexed presentations in D5.S3.Combinatorics.Matroids.QTransversalRepresentability.fulcher_conjecture_4_8 at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "3dd1a44450ec5cf84acaa67d21d36942873b82c4",
+    "sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853"
+  },
+  "source_digest": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853",
+  "sources": {
+    "README.md": {
+      "sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Module\n\n/- The rank and presentation definitions follow the TrureTuring formalization\n   of arXiv:2603.13550v1, Conjecture 4.8. -/\n\n/-- A partial q-transversal satisfies the avoidance condition for every basis. -/\ndef FulcherDirectSum.IsPartialQTransversal {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (T : Submodule F (Fin m → F)) : Prop :=\n  ∀ s : Finset (Fin m → F), LinearIndependent F (fun b : s => (b : Fin m → F)) →\n    Submodule.span F (s : Set (Fin m → F)) = T →\n      ∃ f : s → Fin k, Function.Injective f ∧ ∀ b : s, (b : Fin m → F) ∉ X (f b)\n\n/-- The largest dimension of a partial q-transversal inside U. -/\nnoncomputable def FulcherDirectSum.qTransversalRank {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (U : Submodule F (Fin m → F)) : ℕ :=\n  sSup {d | ∃ T : Submodule F (Fin m → F),\n    T ≤ U ∧ FulcherDirectSum.IsPartialQTransversal X T ∧ finrank F T = d}\n\n/-- Identify the ambient coordinates with the two summands. -/\ndef FulcherDirectSum.splitCoordinates {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) ≃ₗ[F] (Fin m → F) × (Fin n → F) :=\n  (LinearEquiv.piCongrLeft' F (fun _ : Fin (m + n) => F) finSumFinEquiv.symm).trans\n    (LinearEquiv.sumArrowLequivProdArrow (Fin m) (Fin n) F F)\n\ndef FulcherDirectSum.firstProjection {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) →ₗ[F] (Fin m → F) :=\n  (LinearMap.fst F _ _).comp FulcherDirectSum.splitCoordinates.toLinearMap\n\ndef FulcherDirectSum.secondProjection {F : Type} [Field F] {m n : ℕ} :\n    (Fin (m + n) → F) →ₗ[F] (Fin n → F) :=\n  (LinearMap.snd F _ _).comp FulcherDirectSum.splitCoordinates.toLinearMap\n\n/-- Pull back each indexed member along its coordinate projection and concatenate. -/\ndef FulcherDirectSum.concatenatedPresentation {F : Type} [Field F] {m n k ℓ : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (Y : Fin ℓ → Submodule F (Fin n → F)) :\n    Fin (k + ℓ) → Submodule F (Fin (m + n) → F) :=\n  Fin.append (fun i => (X i).comap FulcherDirectSum.firstProjection)\n    (fun j => (Y j).comap FulcherDirectSum.secondProjection)\n\nopen FulcherDirectSum in\n/-- Fulcher, arXiv:2603.13550v1, Conjecture 4.8 in the rank formulation of Definition 2.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] (m n k ℓ : ℕ)\n    (X : Fin k → Submodule F (Fin m → F)) (Y : Fin ℓ → Submodule F (Fin n → F))\n    (U : Submodule F (Fin (m + n) → F)),\n    qTransversalRank (concatenatedPresentation X Y) U =\n      sInf {d | ∃ W ≤ U, d = qTransversalRank X (W.map firstProjection) +\n        qTransversalRank Y (W.map secondProjection) + (finrank F U - finrank F W)}\n",
+    "state": "preparing",
+    "target_digest": "2d9640caa30e3a6f148a926e8582ab417395f77531580bfc3f51ad7551d6c31c"
+  },
+  "target_id": "proposition"
+}
