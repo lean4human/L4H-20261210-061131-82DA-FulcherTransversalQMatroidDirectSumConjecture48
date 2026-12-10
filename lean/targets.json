@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061131-82DA-FulcherTransversalQMatroidDirectSumConjecture48",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_1$ and $M_2$ be the transversal $q$-matroids presented by $\\mathcal{X}_1$ and $\\mathcal{X}_2$. Prove that their direct sum $M_1\\oplus M_2$ is presented by the indexed family\n$$\n\\mathcal{X}_1\\oplus\\mathcal{X}_2\n=(A_1\\oplus E_2,\\ldots,A_k\\oplus E_2,E_1\\oplus B_1,\\ldots,E_1\\oplus B_\\ell).\n$$\n\nEquivalently, for every subspace $U\\le E_1\\oplus E_2$, prove\n$$\nr_{\\mathcal{X}_1\\oplus\\mathcal{X}_2}(U)\n=\\min_{W\\le U}\\bigl(r_{\\mathcal{X}_1}(\\pi_1 W)+r_{\\mathcal{X}_2}(\\pi_2 W)+\\dim_F U-\\dim_F W\\bigr),\n$$\nwhere $\\pi_1,\\pi_2$ are the projections onto the two summands and $\\pi_i W$ denotes the image of $W$ under $\\pi_i$.",
+          "title": "Fulcher’s Conjecture 4.8 on direct sums of transversal q-matroids",
+          "value": "The conjecture gives an explicit presentation of the direct sum of any two transversal q-matroids and specifies its rank on subspaces that mix the two summands."
+        },
+        "zh": {
+          "statement": "设 $M_1$ 和 $M_2$ 分别为由 $\\mathcal{X}_1$ 和 $\\mathcal{X}_2$ 表示的 $q$-横截拟阵。证明其直和 $M_1\\oplus M_2$ 由下列有指标子空间族表示\n$$\n\\mathcal{X}_1\\oplus\\mathcal{X}_2\n=(A_1\\oplus E_2,\\ldots,A_k\\oplus E_2,E_1\\oplus B_1,\\ldots,E_1\\oplus B_\\ell).\n$$\n\n等价地，证明对每个子空间 $U\\le E_1\\oplus E_2$，都有\n$$\nr_{\\mathcal{X}_1\\oplus\\mathcal{X}_2}(U)\n=\\min_{W\\le U}\\bigl(r_{\\mathcal{X}_1}(\\pi_1 W)+r_{\\mathcal{X}_2}(\\pi_2 W)+\\dim_F U-\\dim_F W\\bigr),\n$$\n其中 $\\pi_1,\\pi_2$ 为到两个直和分量的投影，$\\pi_i W$ 表示 $W$ 在 $\\pi_i$ 下的像。",
+          "title": "Fulcher 关于 q-横截拟阵直和的猜想 4.8",
+          "value": "该猜想给出任意两个 q-横截拟阵直和的显式表示，并确定同时涉及两个直和分量的子空间的秩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Fulcher"
+        ],
+        "locator": "Andrew Fulcher, A cyclic flat embedding theorem for transversal q-matroids, arXiv:2603.13550v1 (13 March 2026), DOI 10.48550/arXiv.2603.13550. §4, Conjecture 4.8, printed and PDF p. 11. The proposed presentation is defined in Notation 4.3 (p. 9).",
+        "path": "README.md",
+        "prior_credit": "Fulcher proves the coordinate case in Theorem 4.7 (p. 11). The TrureTuring team proves Conjecture 4.8 for arbitrary indexed presentations in D5.S3.Combinatorics.Matroids.QTransversalRepresentability.fulcher_conjecture_4_8 at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "3dd1a44450ec5cf84acaa67d21d36942873b82c4",
+        "sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853"
+      },
+      "state": "preparing",
+      "target_digest": "2d9640caa30e3a6f148a926e8582ab417395f77531580bfc3f51ad7551d6c31c"
+    }
+  }
 }
