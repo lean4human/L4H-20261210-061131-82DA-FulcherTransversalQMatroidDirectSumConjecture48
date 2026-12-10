@@ -24,6 +24,30 @@
           "value": "该猜想给出任意两个 q-横截拟阵直和的显式表示，并确定同时涉及两个直和分量的子空间的秩。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero dimensions, empty families and repeated subspaces are allowed. The zero and full subspaces of U are among the minimization witnesses and arbitrary mixed subspaces U are in scope.",
+        "correspondence": {
+          "conclusion": "On every subspace U, the concatenated presentation rank equals the minimum of the two projected ranks and the codimension cost over one common W inside U.",
+          "correspondence": "A choice of bases transports the factors to coordinate spaces. Each lifted presentation member is a projection preimage, and the projection images, partial q-transversal ranks and minimum give exactly the rank functions in the conjecture.",
+          "definitions": "Notation 2.5 defines the ambient sum and projections. Definition 2.7 defines direct-sum rank, Definitions 2.10 and 2.12–2.13 define avoidance and presentations, and Notation 4.3 specifies the concatenated family.",
+          "hypotheses": "The factors are finite-dimensional vector spaces over one finite field. Their presentations are arbitrary finite indexed families of subspaces, with all indices preserved.",
+          "reviewer": "site-review-WAa1ve5hdJiguMBLMX1mSD0QGhFWNhkj-FR8nvXYvdM",
+          "scope": "The audited target is the general conjecture for the given presentations, including subspaces mixing the factors. Theorem 4.7 establishes the coordinate case, with separate credit for the full formal theorem.",
+          "source_statement": "Andrew Fulcher, arXiv:2603.13550v1, page 11, Conjecture 4.8. The direct sum of the given transversal q-matroids is presented by the specified concatenation of their presentations."
+        },
+        "dependencies": "Target.lean imports Mathlib. The source correspondence uses the paper’s rank and presentation definitions and its finite-dimensional conventions. The separately cited TrureTuring declaration is evidence for the solution.",
+        "domains": "The target binds one finite field F, two finite coordinate dimensions, two finite index counts, their subspace families and all ambient subspaces U.",
+        "evidence": {
+          "audit_sha256": "593ba3d8c2a094fa05752e20cf9590cf8a6cc75b2f8fea4d21f40bbc51118842",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e66e078f05937c506ea4aa36768363730ba170dadedc734d671a145ca5a12a4"
+        },
+        "nonvacuity": "Finite-field instances and arbitrary presentations exist. The zero independent space gives an attainable rank candidate, and W equal to U provides a candidate for the direct-sum minimum.",
+        "preparer": "site-publication-3dd1a44450ec5cf84acaa67d21d36942873b82c4",
+        "reviewer": "site-review-WAa1ve5hdJiguMBLMX1mSD0QGhFWNhkj-FR8nvXYvdM",
+        "source_sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853",
+        "target_digest": "2d9640caa30e3a6f148a926e8582ab417395f77531580bfc3f51ad7551d6c31c"
+      },
       "source": {
         "authors": [
           "Andrew Fulcher"
@@ -34,7 +58,7 @@
         "revision": "3dd1a44450ec5cf84acaa67d21d36942873b82c4",
         "sha256": "205203c80e63b99ee26e2744dc49d6a67c541d09e804765accf68c55da1de853"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d9640caa30e3a6f148a926e8582ab417395f77531580bfc3f51ad7551d6c31c"
     }
   }
